@@ -29,7 +29,7 @@ def parse_pdf_date(value):
 def extract_cleaned_value(meta_data):
     try:
         return {
-            "format": clean_value(meta_data.get("format")),
+            "pdf_version": clean_value(meta_data.get("format")),
             "title": clean_value(meta_data.get("title")),
             "author": clean_value(meta_data.get("author")),
             "subject": clean_value(meta_data.get("subject")),
@@ -41,5 +41,4 @@ def extract_cleaned_value(meta_data):
             "encryption": clean_value(meta_data.get("encryption")),
         }
     except Exception as e:
-        print(e)
-        return {}
+        raise e

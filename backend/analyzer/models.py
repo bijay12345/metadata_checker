@@ -2,6 +2,7 @@ from pydantic import BaseModel
 from enum import Enum
 from datetime import datetime
 from typing import Optional
+from decimal import Decimal
 
 
 class Severity(str, Enum):
@@ -25,3 +26,10 @@ class AnalysisReportResponse(BaseModel):
     keywords: Optional[str] = None
     page_count: Optional[str] = None
     encryption_status: Optional[str] = None
+
+
+class Finding(BaseModel):
+    title: str
+    severity: Severity
+    confidence: float
+    explanation: str
