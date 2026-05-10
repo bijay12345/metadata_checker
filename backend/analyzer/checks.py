@@ -61,9 +61,7 @@ def check_mod_date_gap_two_years(meta) -> List[Finding]:
     modified = meta.get("modDate")
 
     if created and modified:
-        created_date = datetime.fromisoformat(created)
-        modified_date = datetime.fromisoformat(modified)
-        year_gap = abs((modified_date - created_date).days) / 365
+        year_gap = abs((modified - created).days) / 365
         if year_gap >= 2:
             return [
                 Finding(
@@ -109,10 +107,10 @@ def check_creator_producer_mismatch(meta) -> List[Finding]:
     creator_text = (creator or "").lower()
     producer_text = (producer or "").lower()
 
-    if creator_text is None or producer_text is None:
+    if not creator_text or not producer_text:
         return []
 
-    if creator_text is not producer_text:
+    if creator_text != producer_text:
         return [
             Finding(
                 title="Creator producer mismatch",
