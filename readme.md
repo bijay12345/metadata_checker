@@ -4,13 +4,17 @@ Backend:
 
 ```powershell
 cd backend
-venv\Scripts\uvicorn.exe main:app --reload
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload
 ```
 
 Frontend:
 
 ```powershell
 cd frontend
+npm i
 npm run dev
 ```
 
